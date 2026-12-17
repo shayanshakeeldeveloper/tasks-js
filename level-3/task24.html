@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 24</title>
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background 0.5s ease;
+}
+
+body::before {
+    content: "COLOR CHANGER";
+    color: #2c2c2c;
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+button {
+    min-width: 120px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:nth-child(1) {
+    background: #e53935;
+}
+
+button:nth-child(2) {
+    background: #43a047;
+}
+
+button:nth-child(3) {
+    background: #1e88e5;
+}
+
+button:nth-child(4) {
+    background: #fbc02d;
+    color: #222;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+    </style>
+</head>
+<body>
+    
+    <button onclick="changeBgColorRed()">Red</button>
+    <button onclick="changeBgColorGreen()">Green</button>
+    <button onclick="changeBgColorBlue()">Blue</button>
+    <button onclick="changeBgColorYellow()">Yellow</button>
+
+    <script src="task24.js"></script>
+</body>
+</html>

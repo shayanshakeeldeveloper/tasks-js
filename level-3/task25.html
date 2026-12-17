@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 25</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 25px;
+            padding: 30px;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        #text {
+            width: 100%;
+            max-width: 850px;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: justify;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: font-size 0.3s ease;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        button {
+            padding: 15px 28px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            color: #764ba2;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        button:hover {
+            background: #764ba2;
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <p id="text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur in tempore possimus omnis quos
+        corrupti accusamus libero sint. Ut vitae rerum alias soluta non doloremque nisi mollitia praesentium aut
+        asperiores laudantium hic illo cumque, harum minus perspiciatis laboriosam excepturi ipsa! Cumque esse eius,
+        accusamus unde odit eaque nihil repellendus vero quas commodi, sequi eveniet doloremque consequuntur iure
+        officia, in laboriosam nobis quisquam ratione quia blanditiis qui voluptas ullam ea. Deserunt tempora quo vitae
+        repellendus ea nulla nostrum veritatis voluptate harum ad dolorem sed odit eaque magni tenetur earum,
+        recusandae, officiis ipsum alias eos delectus rem natus officia? Aspernatur, sunt quisquam.</p>
+
+    <button onclick="increaseFontSize()">Font Size Increase</button>
+    <button onclick="decreaseFontSize()">Font Size Decrease</button>
+
+    <script src="task25.js"></script>
+</body>
+
+</html>
