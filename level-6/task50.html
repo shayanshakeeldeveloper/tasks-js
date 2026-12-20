@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 50 - Student Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .back-link:hover {
+            color: #753719;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #F1DDCE;
+            color: #A64F27;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .section-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(41, 38, 33, 0.03);
+        }
+
+        .section-heading {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .requirements-card ul {
+            padding-left: 22px;
+            color: #625D56;
+            line-height: 2;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            min-width: 0;
+            padding: 13px 14px;
+            border: 1px solid #E5DED1;
+            border-radius: 8px;
+            background: #F8F4EC;
+            color: #292621;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #B65F32;
+            box-shadow: 0 0 0 3px rgba(182, 95, 50, 0.10);
+        }
+
+        button {
+            border: none;
+            background: #B65F32;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #8E4524;
+            transform: translateY(-2px);
+        }
+
+        #errorMessage {
+            color: #B33B2E;
+            font-size: 13px;
+            margin-top: 12px;
+            min-height: 16px;
+        }
+
+        .search-box {
+            max-width: 500px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #E5DED1;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: #292621;
+            color: #FFFCF6;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #E5DED1;
+            font-size: 13px;
+        }
+
+        th {
+            font-size: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        tbody tr {
+            background: #FFFCF6;
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #F8F4EC;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .delete-btn {
+            background: #8E3B2F;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #69291F;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: #F8F4EC;
+            border: 1px solid #E5DED1;
+            border-radius: 12px;
+            padding: 20px 12px;
+            text-align: center;
+        }
+
+        .stat-card p {
+            color: #77716A;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            color: #A64F27;
+            font-size: 27px;
+        }
+
+        .stat-card.total h3 {
+            color: #292621;
+        }
+
+        .stat-card.passed h3 {
+            color: #58764E;
+        }
+
+        .stat-card.failed h3 {
+            color: #A33E32;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #77716A;
+            padding: 25px;
+            background: #F8F4EC;
+        }
+
+        footer {
+            text-align: center;
+            color: #77716A;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 850px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-card:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" class="back-link">← Back to Level 6</a>
+
+        <br>
+
+        <span class="badge">TASK 50 / 50 — FINAL CHALLENGE</span>
+
+        <h1>Student Management System</h1>
+
+        <p class="subtitle">
+            Manage student records, calculate grades, search students,
+            delete records and monitor overall student performance.
+        </p>
+
+        <!-- Task Requirements -->
+
+        <div class="section-card requirements-card">
+
+            <h2 class="section-heading">Task Requirements</h2>
+
+            <ul>
+                <li>Take student name and marks as input.</li>
+                <li>Add new students using the Add Student button.</li>
+                <li>Display all students in an HTML table.</li>
+                <li>Calculate each student's grade.</li>
+                <li>Display total number of students.</li>
+                <li>Find the highest and lowest marks.</li>
+                <li>Search students by name.</li>
+                <li>Delete individual student records.</li>
+                <li>Count passed and failed students.</li>
+                <li>Prevent empty or invalid input fields.</li>
+            </ul>
+
+        </div>
+
+        <!-- Add Student Section -->
+
+        <section class="section-card">
+
+            <h2 class="section-heading">Add New Student</h2>
+
+            <div class="input-grid">
+
+                <input type="text" id="studentName" placeholder="Enter student name">
+
+                <input type="number" id="studentMarks" placeholder="Enter marks (0 - 100)" min="0" max="100">
+
+            </div>
+
+            <button onclick="addStudent()">+ Add Student</button>
+
+            <p id="errorMessage"></p>
+
+        </section>
+
+        <!-- Search Student Section -->
+
+        <section class="section-card">
+
+            <h2 class="section-heading">Search Student</h2>
+
+            <div class="search-box">
+
+                <input type="text" id="searchInput" placeholder="Search student by name..." oninput="searchStudent()">
+
+            </div>
+
+        </section>
+
+        <!-- Students Table -->
+
+        <section class="section-card">
+
+            <h2 class="section-heading">Students Records</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentList">
+
+                        <!-- JavaScript will display students here -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Statistics Section -->
+
+        <section class="section-card">
+
+            <h2 class="section-heading">Student Statistics</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card total">
+                    <p>Total Students</p>
+                    <h3 id="totalStudents">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Highest Marks</p>
+                    <h3 id="highestMarks">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Lowest Marks</p>
+                    <h3 id="lowestMarks">0</h3>
+                </div>
+
+                <div class="stat-card passed">
+                    <p>Passed Students</p>
+                    <h3 id="passStudents">0</h3>
+                </div>
+
+                <div class="stat-card failed">
+                    <p>Failed Students</p>
+                    <h3 id="failStudents">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Level 06 — Complete Practical Projects
+            <br><br>
+            Congratulations! You have reached Task 50 / 50.
+        </footer>
+
+    </div>
+
+    <script src="task50.js"></script>
+
+</body>
+
+</html>

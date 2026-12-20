@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 48 - JavaScript Quiz</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .back-link:hover {
+            color: #753719;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #F1DDCE;
+            color: #A64F27;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .requirements-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .requirements-card h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .requirements-card ul {
+            padding-left: 22px;
+            color: #625D56;
+            line-height: 2;
+        }
+
+        .quiz-card,
+        .result-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 18px rgba(41, 38, 33, 0.04);
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #E5DED1;
+        }
+
+        .quiz-label {
+            color: #77716A;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .quiz-number {
+            background: #F1DDCE;
+            color: #A64F27;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        #question {
+            font-size: 21px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        #options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            width: 100%;
+            text-align: left;
+            background: #F8F4EC;
+            color: #292621;
+            border: 1px solid #E5DED1;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-color: #B65F32;
+            background: #F5E9DC;
+        }
+
+        .option.selected {
+            background: #F1DDCE;
+            border: 2px solid #B65F32;
+            color: #8E4524;
+            font-weight: bold;
+        }
+
+        button {
+            border: none;
+            background: #B65F32;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #8E4524;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background: #C9C1B5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .next-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        #result {
+            display: none;
+        }
+
+        .result-card {
+            text-align: center;
+        }
+
+        .result-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            background: #F1DDCE;
+            color: #A64F27;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+
+        .result-card h2 {
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .result-message {
+            color: #77716A;
+            margin-bottom: 25px;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            background: #F8F4EC;
+            border: 1px solid #E5DED1;
+            border-radius: 12px;
+            padding: 20px 10px;
+        }
+
+        .stat-box h3 {
+            color: #A64F27;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .stat-box p {
+            color: #77716A;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            color: #77716A;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .quiz-card,
+            .result-card {
+                padding: 20px;
+            }
+
+            #question {
+                font-size: 18px;
+            }
+
+            .result-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" class="back-link">← Back to Level 6</a>
+
+        <br>
+
+        <span class="badge">TASK 48 / 50</span>
+
+        <h1>JavaScript Quiz Application</h1>
+
+        <p class="subtitle">
+            Test your JavaScript knowledge by answering five multiple-choice
+            questions and check your final score.
+        </p>
+
+        <div class="requirements-card">
+            <h2>Task Requirements</h2>
+
+            <ul>
+                <li>Create a quiz containing 5 multiple-choice questions.</li>
+                <li>Each question must have 4 options.</li>
+                <li>Allow the student to select an answer.</li>
+                <li>Use the Next button to move to the next question.</li>
+                <li>Calculate the number of correct answers.</li>
+                <li>Display the final score and percentage.</li>
+                <li>Add a Restart Quiz button to play again.</li>
+            </ul>
+        </div>
+
+        <div class="quiz-card" id="quiz">
+
+            <div class="quiz-top">
+                <span class="quiz-label">Test Your Knowledge</span>
+                <span class="quiz-number" id="questionNumber">Question 1 / 5</span>
+            </div>
+
+            <h2 id="question">Question will appear here</h2>
+
+            <div id="options">
+                <!-- JavaScript will display options here -->
+            </div>
+
+            <div class="next-area">
+                <button id="nextBtn" onclick="nextQuestion()" disabled>
+                    Next Question →
+                </button>
+            </div>
+
+        </div>
+
+        <div id="result">
+
+            <div class="result-card">
+
+                <div class="result-icon">✓</div>
+
+                <h2>Quiz Completed!</h2>
+
+                <p class="result-message">
+                    Great effort! Here is your quiz performance.
+                </p>
+
+                <div class="result-stats">
+
+                    <div class="stat-box">
+                        <h3 id="score">0 / 5</h3>
+                        <p>Correct Answers</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3 id="percentage">0%</h3>
+                        <p>Final Percentage</p>
+                    </div>
+
+                </div>
+
+                <button onclick="restartQuiz()">↻ Restart Quiz</button>
+
+            </div>
+
+        </div>
+
+        <footer>
+            Level 06 — Complete Practical Projects
+        </footer>
+
+    </div>
+
+    <script src="task48.js"></script>
+
+</body>
+
+</html>

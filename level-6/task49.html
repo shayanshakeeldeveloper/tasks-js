@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 49 - To-Do List</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .back-link:hover {
+            color: #753719;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #F1DDCE;
+            color: #A64F27;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .requirements-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .requirements-card h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .requirements-card ul {
+            padding-left: 22px;
+            color: #625D56;
+            line-height: 2;
+        }
+
+        .todo-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 18px rgba(41, 38, 33, 0.04);
+        }
+
+        .todo-card h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        #taskInput {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #E5DED1;
+            border-radius: 8px;
+            background: #F8F4EC;
+            color: #292621;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #taskInput:focus {
+            border-color: #B65F32;
+            box-shadow: 0 0 0 3px rgba(182, 95, 50, 0.10);
+        }
+
+        button {
+            border: none;
+            background: #B65F32;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #8E4524;
+            transform: translateY(-2px);
+        }
+
+        .list-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #E5DED1;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .list-heading h3 {
+            font-size: 16px;
+        }
+
+        .list-heading span {
+            color: #77716A;
+            font-size: 13px;
+        }
+
+        #taskList {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #taskList li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: #F8F4EC;
+            border: 1px solid #E5DED1;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        #taskList li:hover {
+            border-color: #D2B9A6;
+        }
+
+        .task-text {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            font-size: 15px;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .complete-btn {
+            background: #58764E;
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        .complete-btn:hover {
+            background: #405B38;
+        }
+
+        .delete-btn {
+            background: #8E3B2F;
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #69291F;
+        }
+
+        .completed .task-text {
+            text-decoration: line-through;
+            color: #8A857C;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #77716A;
+            background: #F8F4EC;
+            padding: 25px 15px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            color: #77716A;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .todo-card {
+                padding: 20px;
+            }
+
+            .input-area {
+                flex-direction: column;
+            }
+
+            .input-area button {
+                width: 100%;
+            }
+
+            #taskList li {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .task-actions {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" class="back-link">← Back to Level 6</a>
+
+        <br>
+
+        <span class="badge">TASK 49 / 50</span>
+
+        <h1>My To-Do List</h1>
+
+        <p class="subtitle">
+            Organize your daily activities by adding tasks, marking them
+            as completed and deleting tasks whenever you want.
+        </p>
+
+        <div class="requirements-card">
+
+            <h2>Task Requirements</h2>
+
+            <ul>
+                <li>Create an input field to enter a task.</li>
+                <li>Add an Add Task button.</li>
+                <li>Allow users to add tasks to the list.</li>
+                <li>Display every task inside an HTML list.</li>
+                <li>Add a Delete button with every task.</li>
+                <li>Allow users to mark tasks as completed.</li>
+                <li>Apply line-through to completed tasks.</li>
+                <li>Prevent users from adding empty tasks.</li>
+            </ul>
+
+        </div>
+
+        <div class="todo-card">
+
+            <h2>Manage Your Tasks</h2>
+
+            <div class="input-area">
+
+                <input type="text" id="taskInput" placeholder="Enter your task...">
+
+                <button onclick="addTask()">+ Add Task</button>
+
+            </div>
+
+            <div class="list-heading">
+
+                <h3>My Tasks</h3>
+
+                <span>Stay productive!</span>
+
+            </div>
+
+            <ul id="taskList">
+                <!-- JavaScript will display tasks here -->
+            </ul>
+
+        </div>
+
+        <footer>
+            Level 06 — Complete Practical Projects
+        </footer>
+
+    </div>
+
+    <script src="task49.js"></script>
+
+</body>
+
+</html>
