@@ -1,13 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 4</title>
+    <title>Task 4 - Uppercase & Lowercase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #F5F1E8;
+            color: #292621;
+            padding: 50px 8%;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #A64F27;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 35px;
+            transition: 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #292621;
+            transform: translateX(-4px);
+        }
+
+        .task-badge {
+            display: inline-block;
+            background-color: #EBD8C5;
+            color: #A64F27;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 34px;
+            color: #252525;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .task-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(55, 43, 30, 0.04);
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 22px;
+            color: #292621;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+            color: #77716A;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: #B65F32;
+        }
+
+        .console-card {
+            background-color: #292621;
+            color: #F5F1E8;
+            border-radius: 14px;
+            padding: 25px 30px;
+            margin-top: 20px;
+        }
+
+        .console-card h2 {
+            color: #F5F1E8;
+            margin-bottom: 12px;
+        }
+
+        .console-card p {
+            color: #C9C1B5;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .console-card strong {
+            color: #E99A69;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 30px 18px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .task-card,
+            .console-card {
+                padding: 22px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            li {
+                font-size: 14px;
+            }
+
+        }
+    </style>
+
 </head>
+
 <body>
-    
+
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">
+            &larr; Back to Level 1
+        </a>
+
+        <div class="task-badge">
+            TASK 04 / 50
+        </div>
+
+        <h1>Uppercase & Lowercase</h1>
+
+        <p class="subtitle">
+            JavaScript Basics - Beginner Level
+            <br>
+            Learn how to convert strings into uppercase and lowercase letters using JavaScript.
+        </p>
+
+        <div class="task-card">
+
+            <h2>Task Requirements</h2>
+
+            <ul>
+
+                <li>
+                    Ek variable mein apna naam store karein.
+                </li>
+
+                <li>
+                    Naam ko uppercase aur lowercase mein display karein.
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="console-card">
+
+            <h2>How to Check Your Output?</h2>
+
+            <p>
+                Apna JavaScript code run karein aur browser mein
+                <strong>Right Click → Inspect → Console</strong>
+                open karke apna output check karein.
+            </p>
+
+        </div>
+
+    </div>
 
     <script src="task4.js"></script>
+
 </body>
+
 </html>

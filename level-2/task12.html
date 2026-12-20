@@ -1,13 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 12</title>
+    <title>Task 12 - Voting Eligibility</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #B65F32;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #292621;
+            transform: translateX(-4px);
+        }
+
+        .task-badge {
+            display: inline-block;
+            background-color: #F0DDCF;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .task-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .task-card ul {
+            padding-left: 22px;
+        }
+
+        .task-card li {
+            color: #625D56;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .console-card {
+            background-color: #292621;
+            color: #FFFCF6;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .console-card h2 {
+            color: #E99A69;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .console-card p {
+            color: #D4CEC4;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
+
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">← Back to Level 2</a>
+
+        <span class="task-badge">TASK 12 / 50</span>
+
+        <h1>Voting Eligibility</h1>
+
+        <p class="subtitle">
+            Learn how to check voting eligibility by taking the user's age
+            as input and applying JavaScript if/else conditions.
+        </p>
+
+        <div class="task-card">
+
+            <h2>Task Requirements</h2>
+
+            <ul>
+                <li>prompt() ke through user se age input lein.</li>
+                <li>Input ko number mein convert karein.</li>
+                <li>if condition use karke check karein ke age 18 ya us se zyada hai.</li>
+                <li>Agar age 18 ya us se zyada ho to "Eligible for Voting" show karein.</li>
+                <li>Agar age 18 se kam ho to "Not Eligible for Voting" show karein.</li>
+                <li>Result console mein display karein.</li>
+            </ul>
+
+        </div>
+
+        <div class="console-card">
+
+            <h2>Output Instructions</h2>
+
+            <p>
+                JavaScript code run karne par browser mein age enter karne
+                ka prompt show hoga. Age enter karne ke baad browser ka
+                Developer Console open karein aur check karein ke user
+                voting ke liye eligible hai ya nahi.
+                Console open karne ke liye F12 press karein aur Console tab
+                select karein.
+            </p>
+
+        </div>
+
+    </div>
 
     <script src="task12.js"></script>
+
 </body>
+
 </html>

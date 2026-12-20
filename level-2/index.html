@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 2 - If/Else & Conditions</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #B65F32;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #292621;
+            transform: translateX(-4px);
+        }
+
+        .level-header {
+            margin-bottom: 35px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background-color: #F0DDCF;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .level-subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .task-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            border-color: #B65F32;
+            box-shadow: 0 10px 25px rgba(41, 38, 33, 0.08);
+        }
+
+        .task-number {
+            display: inline-block;
+            color: #A64F27;
+            background-color: #F0DDCF;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .task-card a {
+            text-decoration: none;
+            color: #292621;
+        }
+
+        .task-card h3 {
+            font-size: 19px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .task-card a:hover h3 {
+            color: #B65F32;
+        }
+
+        .task-card ul {
+            padding-left: 20px;
+        }
+
+        .task-card li {
+            color: #77716A;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .grade-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .grade-table th,
+        .grade-table td {
+            border: 1px solid #E5DED1;
+            padding: 9px;
+            text-align: left;
+        }
+
+        .grade-table th {
+            background-color: #F0DDCF;
+            color: #A64F27;
+        }
+
+        .grade-table td {
+            color: #625D56;
+        }
+
+        .note-card {
+            background-color: #292621;
+            color: #FFFCF6;
+            padding: 25px;
+            border-radius: 14px;
+            margin-top: 25px;
+        }
+
+        .note-card h3 {
+            color: #E99A69;
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .note-card p {
+            color: #D4CEC4;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            color: #77716A;
+            font-size: 13px;
+            margin-top: 35px;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .tasks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .task-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="../index.html" class="back-link">← Back to All Levels</a>
+
+        <div class="level-header">
+
+            <span class="level-badge">LEVEL 02 / 06</span>
+
+            <h1>If/Else & Conditions</h1>
+
+            <p class="level-subtitle">
+                Beginner to Intermediate | Tasks 11–20
+                <br>
+                Learn JavaScript decision-making using if, else if, else
+                and conditional operators.
+            </p>
+
+        </div>
+
+        <div class="tasks-grid">
+
+            <!-- Task 11 -->
+            <div class="task-card">
+                <span class="task-number">TASK 11</span>
+
+                <a href="task11.html">
+                    <h3>Positive, Negative or Zero</h3>
+                </a>
+
+                <ul>
+                    <li>User se number input lein.</li>
+                    <li>If/else use karke identify karein ke number positive, negative ya zero hai.</li>
+                </ul>
+            </div>
+
+            <!-- Task 12 -->
+            <div class="task-card">
+                <span class="task-number">TASK 12</span>
+
+                <a href="task12.html">
+                    <h3>Voting Eligibility</h3>
+                </a>
+
+                <ul>
+                    <li>User se age input lein.</li>
+                    <li>Agar age 18 ya us se zyada hai to eligible show karein.</li>
+                    <li>Otherwise not eligible show karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 13 -->
+            <div class="task-card">
+                <span class="task-number">TASK 13</span>
+
+                <a href="task13.html">
+                    <h3>Login System</h3>
+                </a>
+
+                <ul>
+                    <li>Ek correct username aur password define karein.</li>
+                    <li>User se username aur password input lein.</li>
+                    <li>Dono correct hon to Login Successful show karein.</li>
+                    <li>Otherwise Invalid Credentials show karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 14 -->
+            <div class="task-card">
+                <span class="task-number">TASK 14</span>
+
+                <a href="task14.html">
+                    <h3>Grade Calculator</h3>
+                </a>
+
+                <ul>
+                    <li>User se percentage input lein.</li>
+                    <li>Percentage ke according grade assign karein.</li>
+                </ul>
+
+                <table class="grade-table">
+                    <tr>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+                    <tr>
+                        <td>90–100</td>
+                        <td>A+</td>
+                    </tr>
+                    <tr>
+                        <td>80–89</td>
+                        <td>A</td>
+                    </tr>
+                    <tr>
+                        <td>70–79</td>
+                        <td>B</td>
+                    </tr>
+                    <tr>
+                        <td>60–69</td>
+                        <td>C</td>
+                    </tr>
+                    <tr>
+                        <td>50–59</td>
+                        <td>D</td>
+                    </tr>
+                    <tr>
+                        <td>Below 50</td>
+                        <td>Fail</td>
+                    </tr>
+                </table>
+
+                <ul>
+                    <li>100 se zyada ya negative marks par Invalid Input show karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 15 -->
+            <div class="task-card">
+                <span class="task-number">TASK 15</span>
+
+                <a href="task15.html">
+                    <h3>Largest Number</h3>
+                </a>
+
+                <ul>
+                    <li>3 numbers input lein.</li>
+                    <li>If/else use karke largest number find karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 16 -->
+            <div class="task-card">
+                <span class="task-number">TASK 16</span>
+
+                <a href="task16.html">
+                    <h3>Temperature Checker</h3>
+                </a>
+
+                <ul>
+                    <li>Temperature input lein.</li>
+                    <li>40 se zyada: Very Hot</li>
+                    <li>30–40: Hot</li>
+                    <li>20–29: Normal</li>
+                    <li>20 se kam: Cold</li>
+                </ul>
+            </div>
+
+            <!-- Task 17 -->
+            <div class="task-card">
+                <span class="task-number">TASK 17</span>
+
+                <a href="task17.html">
+                    <h3>Discount Calculator</h3>
+                </a>
+
+                <ul>
+                    <li>Shopping amount input lein.</li>
+                    <li>5000 ya zyada par 20% discount.</li>
+                    <li>3000 ya zyada par 10% discount.</li>
+                    <li>Otherwise no discount.</li>
+                    <li>Final payable amount display karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 18 -->
+            <div class="task-card">
+                <span class="task-number">TASK 18</span>
+
+                <a href="task18.html">
+                    <h3>Traffic Signal</h3>
+                </a>
+
+                <ul>
+                    <li>User se traffic light color input lein.</li>
+                    <li>Red = Stop</li>
+                    <li>Yellow = Ready</li>
+                    <li>Green = Go</li>
+                    <li>Unknown color = Invalid Signal.</li>
+                </ul>
+            </div>
+
+            <!-- Task 19 -->
+            <div class="task-card">
+                <span class="task-number">TASK 19</span>
+
+                <a href="task19.html">
+                    <h3>Number Guessing</h3>
+                </a>
+
+                <ul>
+                    <li>Ek secret number define karein.</li>
+                    <li>User se number input lein.</li>
+                    <li>Agar number correct hai to Congratulations.</li>
+                    <li>Agar chhota hai to Too Low.</li>
+                    <li>Agar bara hai to Too High.</li>
+                </ul>
+            </div>
+
+            <!-- Task 20 -->
+            <div class="task-card">
+                <span class="task-number">TASK 20</span>
+
+                <a href="task20.html">
+                    <h3>Electricity Bill Calculator</h3>
+                </a>
+
+                <ul>
+                    <li>Units input lein.</li>
+                    <li>100 units tak Rs. 10 per unit.</li>
+                    <li>101–200 units Rs. 15 per unit.</li>
+                    <li>200 se zyada Rs. 20 per unit.</li>
+                    <li>Total bill calculate karein.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="note-card">
+            <h3>Important Note – Task 20</h3>
+
+            <p>
+                Electricity bill calculate karte waqt slabs ko cumulative
+                calculate karna hai. Sirf tamam units ko highest rate se
+                multiply nahi karna. Har slab ke units par usi slab ka rate
+                apply hoga.
+            </p>
+        </div>
+
+        <div class="footer">
+            JavaScript Practice Project | Level 2 - If/Else & Conditions
+        </div>
+
+    </div>
+
+</body>
+
+</html>

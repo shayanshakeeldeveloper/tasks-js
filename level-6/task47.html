@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 47 - Shopping Cart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .back-link:hover {
+            color: #753719;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #F1DDCE;
+            color: #A64F27;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .requirements-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .requirements-card h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .requirements-card ul {
+            padding-left: 22px;
+            color: #625D56;
+            line-height: 2;
+        }
+
+        .section-heading {
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .products-section,
+        .cart-section {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        #products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .product-card {
+            background: #F8F4EC;
+            border: 1px solid #E5DED1;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .product-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            color: #A64F27;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        button {
+            border: none;
+            background: #B65F32;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #8E4524;
+            transform: translateY(-2px);
+        }
+
+        #cart {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: #F8F4EC;
+            border: 1px solid #E5DED1;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .cart-item h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .cart-item p {
+            color: #A64F27;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .remove-btn {
+            background: #8E3B2F;
+        }
+
+        .remove-btn:hover {
+            background: #69291F;
+        }
+
+        .empty-message {
+            color: #77716A;
+            text-align: center;
+            padding: 20px;
+            background: #F8F4EC;
+            border-radius: 10px;
+        }
+
+        .total-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #292621;
+            color: #FFFCF6;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #total {
+            color: #E99A69;
+            font-size: 23px;
+        }
+
+        footer {
+            text-align: center;
+            color: #77716A;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 650px) {
+            #products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cart-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .total-box {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 420px) {
+            #products {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .products-section,
+            .cart-section,
+            .requirements-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" class="back-link">← Back to Level 6</a>
+
+        <br>
+
+        <span class="badge">TASK 47 / 50</span>
+
+        <h1>Shopping Cart</h1>
+
+        <p class="subtitle">
+            Create a mini shopping store where users can view products,
+            add items to their cart, remove products and calculate the total price.
+        </p>
+
+        <div class="requirements-card">
+            <h2>Task Requirements</h2>
+
+            <ul>
+                <li>Create arrays for product names and prices.</li>
+                <li>Display available products in HTML.</li>
+                <li>Add an Add to Cart button with every product.</li>
+                <li>Allow users to add products to the shopping cart.</li>
+                <li>Display all cart items in HTML.</li>
+                <li>Add a Remove button for every cart item.</li>
+                <li>Calculate and display the total cart amount.</li>
+            </ul>
+        </div>
+
+        <section class="products-section">
+
+            <h2 class="section-heading">Available Products</h2>
+
+            <div id="products">
+                <!-- JavaScript will display products here -->
+            </div>
+
+        </section>
+
+        <section class="cart-section">
+
+            <h2 class="section-heading">Shopping Cart</h2>
+
+            <div id="cart">
+                <p class="empty-message">Your shopping cart is empty.</p>
+            </div>
+
+            <div class="total-box">
+                <h3>Grand Total</h3>
+                <h3 id="total">Total: Rs. 0</h3>
+            </div>
+
+        </section>
+
+        <footer>
+            Level 06 — Complete Practical Projects
+        </footer>
+
+    </div>
+
+    <script src="task47.js"></script>
+
+</body>
+
+</html>

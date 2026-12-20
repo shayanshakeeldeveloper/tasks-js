@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 39 - Number Pattern</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #713719;
+            transform: translateX(-4px);
+        }
+
+        .task-header {
+            margin-bottom: 30px;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #F0D8C8;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .task-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .requirements {
+            list-style: none;
+        }
+
+        .requirements li {
+            color: #625D56;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .requirements li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #B65F32;
+            font-weight: bold;
+        }
+
+        .loop-info {
+            background: #F8EDE4;
+            border-left: 4px solid #B65F32;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        .loop-info strong {
+            color: #A64F27;
+        }
+
+        .output-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .output-card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .output-card pre {
+            background: #292621;
+            color: #E99A69;
+            padding: 22px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 18px;
+            line-height: 1.8;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .console-card {
+            background: #292621;
+            color: #FFFCF6;
+            padding: 26px;
+            border-radius: 14px;
+        }
+
+        .console-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #E99A69;
+        }
+
+        .console-card p {
+            color: #D5CFC5;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            color: #77716A;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card,
+            .output-card,
+            .console-card {
+                padding: 20px;
+            }
+
+            .output-card pre {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Level 4
+        </a>
+
+        <header class="task-header">
+            <span class="task-badge">TASK 39 / 50</span>
+
+            <h1>Number Pattern</h1>
+
+            <p class="subtitle">
+                Practice using Nested For Loops in JavaScript to create
+                an increasing number pattern.
+            </p>
+        </header>
+
+        <section class="task-card">
+            <h2>Task Requirements</h2>
+
+            <ul class="requirements">
+                <li>JavaScript mein Nested For Loop use karein.</li>
+                <li>Outer loop 5 rows generate kare.</li>
+                <li>Inner loop har row mein numbers print kare.</li>
+                <li>First row mein sirf number 1 hona chahiye.</li>
+                <li>Har next row mein previous numbers ke saath ek new number add karein.</li>
+                <li>Complete number pattern output element mein display karein.</li>
+            </ul>
+
+            <div class="loop-info">
+                <strong>Important:</strong>
+                Outer loop rows control karega aur inner loop har row mein
+                1 se current row number tak counting generate karega.
+                Dono loops ka use lazmi hai.
+            </div>
+        </section>
+
+        <section class="output-card">
+            <h2>Expected Number Pattern</h2>
+
+            <pre>1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5</pre>
+        </section>
+
+        <section class="output-card">
+            <h2>Your Program Output</h2>
+
+            <pre id="output">Your number pattern will appear here...</pre>
+        </section>
+
+        <section class="console-card">
+            <h2>JavaScript Instructions</h2>
+
+            <p>
+                Apna JavaScript code task39.js file mein likhein.
+                Nested For Loop ki help se number pattern generate karein
+                aur document.getElementById("output") ke innerText mein
+                complete pattern display karwayein.
+            </p>
+        </section>
+
+        <footer>
+            JavaScript Practice Project | Level 04
+        </footer>
+
+    </div>
+
+    <script src="task39.js"></script>
+
+</body>
+
+</html>

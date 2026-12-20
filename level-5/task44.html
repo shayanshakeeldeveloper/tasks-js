@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task 44 - Search in Array</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: #292621;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background-color: #F0DFD1;
+            color: #A64F27;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .requirements {
+            padding-left: 22px;
+            color: #625D56;
+        }
+
+        .requirements li {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .requirements li::marker {
+            color: #B65F32;
+        }
+
+        .example-box {
+            background-color: #F5F1E8;
+            border-left: 4px solid #B65F32;
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 18px;
+        }
+
+        .example-box h3 {
+            color: #A64F27;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .example-box p {
+            color: #625D56;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .search-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .search-card h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .search-description {
+            color: #77716A;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #D9D0C3;
+            border-radius: 7px;
+            background-color: #F5F1E8;
+            color: #292621;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #B65F32;
+            box-shadow: 0 0 0 3px rgba(182, 95, 50, 0.12);
+        }
+
+        .search-button {
+            margin-top: 15px;
+            padding: 12px 24px;
+            background-color: #A64F27;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-button:hover {
+            background-color: #292621;
+            transform: translateY(-2px);
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #F5F1E8;
+            border-radius: 7px;
+            color: #625D56;
+            font-size: 14px;
+            line-height: 1.7;
+            min-height: 50px;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            text-align: center;
+            color: #77716A;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .card,
+            .search-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Level 5
+        </a>
+
+        <header>
+            <span class="task-badge">TASK 44 / 50</span>
+
+            <h1>Search in Array</h1>
+
+            <p class="subtitle">
+                JavaScript Array aur Loop ka use karke students
+                ke names mein se user ka diya hua name search karein.
+            </p>
+        </header>
+
+        <section class="card">
+
+            <h2>Task Requirements</h2>
+
+            <ul class="requirements">
+                <li>Students ke names ka array banayein.</li>
+                <li>User se name input lein.</li>
+                <li>Loop use karke check karein ke name array mein available hai ya nahi.</li>
+                <li>Result display karein ke student mila hai ya nahi.</li>
+            </ul>
+
+            <div class="example-box">
+
+                <h3>Example</h3>
+
+                <p>
+                    Students: Ali, Ahmed, Sara, Ayesha, Usman
+                    <br>
+                    Search Name: Sara
+                    <br>
+                    Result: Sara found in the array.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="search-card">
+
+            <h2>Search Student</h2>
+
+            <p class="search-description">
+                Student ka name enter karein aur Search button
+                par click karke array mein check karein.
+            </p>
+
+            <input type="text" id="searchName" class="search-input" placeholder="Enter student name">
+
+            <button class="search-button" onclick="searchStudent()">
+                Search Student
+            </button>
+
+            <p id="result">Search result will appear here...</p>
+
+        </section>
+
+        <footer class="footer">
+            Level 5 - Arrays & Array Logic
+        </footer>
+
+    </div>
+
+    <script src="task44.js"></script>
+
+</body>
+
+</html>

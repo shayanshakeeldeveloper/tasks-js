@@ -1,13 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 18</title>
+    <title>Task 18 - Traffic Signal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #F0DFD2;
+            color: #A64F27;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .task-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .task-card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .requirements {
+            padding-left: 22px;
+            line-height: 2;
+            color: #625D56;
+        }
+
+        .signal-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .signal {
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .red {
+            background: #F8DEDA;
+            color: #B83227;
+        }
+
+        .yellow {
+            background: #FFF0C2;
+            color: #8B6500;
+        }
+
+        .green {
+            background: #DDF0DF;
+            color: #26733A;
+        }
+
+        .example-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .example-card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #E5DED1;
+        }
+
+        th {
+            color: #A64F27;
+            background: #F8F2E9;
+        }
+
+        td {
+            color: #625D56;
+        }
+
+        .console-card {
+            background: #292621;
+            color: #FFFCF6;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .console-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #E99A69;
+        }
+
+        .console-card p {
+            color: #D0C9BE;
+            line-height: 1.7;
+        }
+
+        .console-card strong {
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card,
+            .example-card,
+            .console-card {
+                padding: 20px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
+
+    <main class="task-container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Level 2
+        </a>
+
+        <div>
+            <span class="task-badge">TASK 18 / 50</span>
+            <h1>Traffic Signal</h1>
+            <p class="subtitle">
+                Create a traffic signal program using conditional statements
+                that tells the driver what action to take.
+            </p>
+        </div>
+
+        <section class="task-card">
+            <h2>Task Requirements</h2>
+
+            <ul class="requirements">
+                <li>User se traffic light ka color input lein.</li>
+                <li>Agar color <strong>Red</strong> ho to "Stop" print karein.</li>
+                <li>Agar color <strong>Yellow</strong> ho to "Ready" print karein.</li>
+                <li>Agar color <strong>Green</strong> ho to "Go" print karein.</li>
+                <li>Agar koi unknown color enter ho to "Invalid Signal" print karein.</li>
+                <li>Input ko uppercase ya lowercase dono mein accept karein.</li>
+            </ul>
+
+            <div class="signal-list">
+                <div class="signal red">RED → STOP</div>
+                <div class="signal yellow">YELLOW → READY</div>
+                <div class="signal green">GREEN → GO</div>
+            </div>
+        </section>
+
+        <section class="example-card">
+            <h2>Expected Output Examples</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>User Input</th>
+                        <th>Expected Output</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Red</td>
+                        <td>Stop</td>
+                    </tr>
+                    <tr>
+                        <td>Yellow</td>
+                        <td>Ready</td>
+                    </tr>
+                    <tr>
+                        <td>Green</td>
+                        <td>Go</td>
+                    </tr>
+                    <tr>
+                        <td>Blue</td>
+                        <td>Invalid Signal</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="console-card">
+            <h2>JavaScript Console</h2>
+            <p>
+                Apna JavaScript code <strong>task18.js</strong> file mein likhein.
+                Program run karne ke liye browser ka Developer Console open karein.
+            </p>
+        </section>
+
+    </main>
 
     <script src="task18.js"></script>
+
 </body>
+
 </html>

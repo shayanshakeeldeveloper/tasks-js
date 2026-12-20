@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 37 - Reverse Counting</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #713719;
+            transform: translateX(-4px);
+        }
+
+        .task-header {
+            margin-bottom: 30px;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #F0D8C8;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .task-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .requirements {
+            list-style: none;
+        }
+
+        .requirements li {
+            color: #625D56;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .requirements li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #B65F32;
+            font-weight: bold;
+        }
+
+        .loop-info {
+            background: #F8EDE4;
+            border-left: 4px solid #B65F32;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        .loop-info strong {
+            color: #A64F27;
+        }
+
+        .console-card {
+            background: #292621;
+            color: #FFFCF6;
+            padding: 26px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .console-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #E99A69;
+        }
+
+        .console-card p {
+            color: #D5CFC5;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .console-card code {
+            display: block;
+            background: #39352F;
+            color: #E99A69;
+            padding: 14px;
+            border-radius: 7px;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .output-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .output-card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .output-card pre {
+            background: #292621;
+            color: #E99A69;
+            padding: 18px;
+            border-radius: 8px;
+            line-height: 1.7;
+            overflow-x: auto;
+        }
+
+        footer {
+            text-align: center;
+            color: #77716A;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card,
+            .console-card,
+            .output-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Level 4
+        </a>
+
+        <header class="task-header">
+            <span class="task-badge">TASK 37 / 50</span>
+
+            <h1>Reverse Counting</h1>
+
+            <p class="subtitle">
+                Practice using the JavaScript While Loop to print numbers
+                in reverse order from 100 down to 1.
+            </p>
+        </header>
+
+        <section class="task-card">
+            <h2>Task Requirements</h2>
+
+            <ul class="requirements">
+                <li>JavaScript mein While Loop use karein.</li>
+                <li>Ek variable banayein jiski initial value 100 ho.</li>
+                <li>While Loop ko tab tak chalayein jab tak number 1 ya us se bara ho.</li>
+                <li>Har iteration mein current number print karein.</li>
+                <li>Har iteration ke baad number ko 1 se decrease karein.</li>
+                <li>Saare numbers browser console mein display hone chahiye.</li>
+            </ul>
+
+            <div class="loop-info">
+                <strong>Important:</strong>
+                Is task mein counting 100 se start hogi aur har iteration
+                mein number 1 se decrease hoga. Loop 1 par complete hoga.
+            </div>
+        </section>
+
+        <section class="console-card">
+            <h2>Console Output</h2>
+
+            <p>
+                JavaScript code run karne ke baad browser console mein
+                100 se 1 tak reverse counting display honi chahiye.
+            </p>
+
+            <code>
+                Right Click → Inspect → Console
+            </code>
+        </section>
+
+        <section class="output-card">
+            <h2>Expected Output</h2>
+
+            <pre>100
+99
+98
+97
+96
+95
+...
+5
+4
+3
+2
+1</pre>
+        </section>
+
+        <footer>
+            JavaScript Practice Project | Level 04
+        </footer>
+
+    </div>
+
+    <script src="task37.js"></script>
+
+</body>
+
+</html>

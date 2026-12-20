@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 4 - For Loop & While Loop</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 50px 25px;
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 35px;
+            color: #A64F27;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+            color: #292621;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            margin-bottom: 18px;
+            background: #B65F32;
+            color: white;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #292621;
+        }
+
+        .header-description {
+            color: #77716A;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .level-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .info-item {
+            padding: 9px 15px;
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 7px;
+            color: #625D56;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+            font-size: 21px;
+            color: #292621;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .task-card {
+            padding: 25px;
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(41, 38, 33, 0.04);
+            transition: 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-4px);
+            border-color: #B65F32;
+            box-shadow: 0 10px 25px rgba(41, 38, 33, 0.08);
+        }
+
+        .task-number {
+            display: inline-block;
+            padding: 6px 11px;
+            margin-bottom: 14px;
+            background: #F4E6DA;
+            color: #A64F27;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .task-card h3 {
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .task-card h3 a {
+            color: #292621;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .task-card h3 a:hover {
+            color: #B65F32;
+        }
+
+        .task-card ul {
+            padding-left: 20px;
+            color: #77716A;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .task-card li {
+            padding-left: 3px;
+        }
+
+        .pattern {
+            margin-top: 12px;
+            padding: 15px;
+            background: #292621;
+            color: #E99A69;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding: 20px;
+            background: #292621;
+            border-radius: 10px;
+            color: #E99A69;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 750px) {
+            .task-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            body {
+                padding: 30px 15px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .task-card {
+                padding: 20px;
+            }
+
+            .task-card h3 {
+                font-size: 17px;
+            }
+
+            .level-info {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="../index.html" class="back-link">
+            ← Back to All Levels
+        </a>
+
+        <header class="header">
+
+            <span class="level-badge">LEVEL 04 / 06</span>
+
+            <h1>For Loop & While Loop</h1>
+
+            <p class="header-description">
+                Learn JavaScript loops and practice repetitive programming
+                tasks through practical coding exercises.
+            </p>
+
+            <div class="level-info">
+                <span class="info-item">Intermediate to Advanced</span>
+                <span class="info-item">10 Tasks</span>
+                <span class="info-item">Tasks 31–40</span>
+            </div>
+
+        </header>
+
+        <h2 class="section-heading">Level 04 Practice Tasks</h2>
+
+        <div class="task-grid">
+
+            <!-- Task 31 -->
+            <div class="task-card">
+                <span class="task-number">TASK 31</span>
+
+                <h3>
+                    <a href="task31.html">Counting 1 to 100</a>
+                </h3>
+
+                <ul>
+                    <li>For loop use karein.</li>
+                    <li>1 se 100 tak numbers console mein print karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 32 -->
+            <div class="task-card">
+                <span class="task-number">TASK 32</span>
+
+                <h3>
+                    <a href="task32.html">Even Numbers</a>
+                </h3>
+
+                <ul>
+                    <li>For loop use karein.</li>
+                    <li>1 se 100 tak sirf even numbers print karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 33 -->
+            <div class="task-card">
+                <span class="task-number">TASK 33</span>
+
+                <h3>
+                    <a href="task33.html">Odd Numbers</a>
+                </h3>
+
+                <ul>
+                    <li>While loop use karein.</li>
+                    <li>1 se 50 tak odd numbers print karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 34 -->
+            <div class="task-card">
+                <span class="task-number">TASK 34</span>
+
+                <h3>
+                    <a href="task34.html">Multiplication Table</a>
+                </h3>
+
+                <ul>
+                    <li>User se number input lein.</li>
+                    <li>For loop use karke uska table 1 se 10 tak print karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 35 -->
+            <div class="task-card">
+                <span class="task-number">TASK 35</span>
+
+                <h3>
+                    <a href="task35.html">Sum of Numbers</a>
+                </h3>
+
+                <ul>
+                    <li>1 se 100 tak tamam numbers ka sum calculate karein.</li>
+                    <li>For loop use karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 36 -->
+            <div class="task-card">
+                <span class="task-number">TASK 36</span>
+
+                <h3>
+                    <a href="task36.html">Factorial Calculator</a>
+                </h3>
+
+                <ul>
+                    <li>User se number input lein.</li>
+                    <li>For loop use karke factorial calculate karein.</li>
+                    <li>Example: 5! = 120.</li>
+                </ul>
+            </div>
+
+            <!-- Task 37 -->
+            <div class="task-card">
+                <span class="task-number">TASK 37</span>
+
+                <h3>
+                    <a href="task37.html">Reverse Counting</a>
+                </h3>
+
+                <ul>
+                    <li>While loop use karein.</li>
+                    <li>100 se 1 tak reverse counting display karein.</li>
+                </ul>
+            </div>
+
+            <!-- Task 38 -->
+            <div class="task-card">
+                <span class="task-number">TASK 38</span>
+
+                <h3>
+                    <a href="task38.html">Star Pattern</a>
+                </h3>
+
+                <ul>
+                    <li>Nested for loop use karke ye pattern print karein:</li>
+                </ul>
+
+                <div class="pattern">*
+                    **
+                    ***
+                    ****
+                    *****</div>
+            </div>
+
+            <!-- Task 39 -->
+            <div class="task-card">
+                <span class="task-number">TASK 39</span>
+
+                <h3>
+                    <a href="task39.html">Number Pattern</a>
+                </h3>
+
+                <ul>
+                    <li>Nested for loop use karke ye pattern print karein:</li>
+                </ul>
+
+                <div class="pattern">1
+                    1 2
+                    1 2 3
+                    1 2 3 4
+                    1 2 3 4 5</div>
+            </div>
+
+            <!-- Task 40 -->
+            <div class="task-card">
+                <span class="task-number">TASK 40</span>
+
+                <h3>
+                    <a href="task40.html">Prime Number Checker</a>
+                </h3>
+
+                <ul>
+                    <li>User se number input lein.</li>
+                    <li>Loop use karke check karein ke number prime hai ya nahi.</li>
+                    <li>1 aur negative numbers ko prime na samjhein.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            LEVEL 04 — Keep Practicing, Keep Improving!
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

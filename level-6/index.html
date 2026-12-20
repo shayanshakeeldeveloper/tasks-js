@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Level 6 - Complete Practical Projects</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #292621;
+            transform: translateX(-4px);
+        }
+
+        .header {
+            margin-bottom: 35px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background-color: #F0DFD1;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .description {
+            color: #77716A;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 680px;
+            margin-bottom: 22px;
+        }
+
+        .level-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .info-item {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: #625D56;
+            font-size: 13px;
+        }
+
+        .info-item strong {
+            color: #A64F27;
+        }
+
+        .section-heading {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .task-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 12px;
+            padding: 24px;
+            transition: 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            border-color: #B65F32;
+            box-shadow: 0 8px 22px rgba(70, 50, 30, 0.08);
+        }
+
+        .task-number {
+            display: inline-block;
+            color: #A64F27;
+            background-color: #F5E7DC;
+            padding: 6px 11px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .task-card h3 {
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+        .task-card h3 a {
+            color: #292621;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .task-card h3 a:hover {
+            color: #B65F32;
+        }
+
+        .task-card ul {
+            padding-left: 20px;
+            color: #77716A;
+        }
+
+        .task-card li {
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 7px;
+        }
+
+        .task-card li::marker {
+            color: #B65F32;
+        }
+
+        .task-card ol {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        .start-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #A64F27;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .start-link:hover {
+            color: #292621;
+            transform: translateX(4px);
+        }
+
+        .final-task {
+            grid-column: 1 / -1;
+            border: 2px solid #B65F32;
+            background-color: #FFF9F1;
+        }
+
+        .final-badge {
+            display: inline-block;
+            background-color: #A64F27;
+            color: white;
+            padding: 6px 11px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .final-task h3 {
+            font-size: 22px;
+        }
+
+        .final-task li {
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding: 22px;
+            background-color: #292621;
+            color: #E5DED1;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer span {
+            color: #E99A69;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .task-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .final-task {
+                grid-column: auto;
+            }
+
+            .task-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="../index.html" class="back-link">
+            ← Back to All Levels
+        </a>
+
+        <header class="header">
+
+            <span class="level-badge">LEVEL 06 / 06</span>
+
+            <h1>Complete Practical Projects</h1>
+
+            <p class="description">
+                Welcome to the final JavaScript level!
+                Is level mein aap apni JavaScript knowledge use karke
+                5 complete practical applications banayenge.
+                Arrays, loops, conditions, functions aur DOM manipulation
+                ko combine karke real-world projects develop karein.
+            </p>
+
+            <div class="level-info">
+
+                <div class="info-item">
+                    Difficulty: <strong>Advanced</strong>
+                </div>
+
+                <div class="info-item">
+                    Total Projects: <strong>05</strong>
+                </div>
+
+                <div class="info-item">
+                    Tasks: <strong>46 - 50</strong>
+                </div>
+
+            </div>
+
+        </header>
+
+        <h2 class="section-heading">Final Level Projects</h2>
+
+        <div class="task-grid">
+
+            <!-- Task 46 -->
+            <div class="task-card">
+
+                <span class="task-number">TASK 46</span>
+
+                <h3>
+                    <a href="task46.html">Student Marks Management</a>
+                </h3>
+
+                <ul>
+                    <li>Students ke names aur marks arrays mein store karein.</li>
+                    <li>Har student ka result calculate karein.</li>
+                    <li>Percentage aur grade display karein.</li>
+                    <li>Highest marks aur lowest marks find karein.</li>
+                    <li>Pass aur fail students ki total quantity show karein.</li>
+                </ul>
+
+                <a href="task46.html" class="start-link">
+                    Start Project →
+                </a>
+
+            </div>
+
+            <!-- Task 47 -->
+            <div class="task-card">
+
+                <span class="task-number">TASK 47</span>
+
+                <h3>
+                    <a href="task47.html">Shopping Cart</a>
+                </h3>
+
+                <ul>
+                    <li>Products ke names aur prices arrays mein store karein.</li>
+                    <li>HTML mein products display karein.</li>
+                    <li>Har product ke saath Add to Cart button ho.</li>
+                    <li>Cart mein products add karein.</li>
+                    <li>Total price calculate karein.</li>
+                    <li>Remove product functionality bhi add karein.</li>
+                </ul>
+
+                <a href="task47.html" class="start-link">
+                    Start Project →
+                </a>
+
+            </div>
+
+            <!-- Task 48 -->
+            <div class="task-card">
+
+                <span class="task-number">TASK 48</span>
+
+                <h3>
+                    <a href="task48.html">Quiz Application</a>
+                </h3>
+
+                <ul>
+                    <li>5 MCQs ka quiz banayein.</li>
+                    <li>Har question ke 4 options hon.</li>
+                    <li>Student answer select kare.</li>
+                    <li>Next button se next question show ho.</li>
+                    <li>Correct answers calculate karein.</li>
+                    <li>Last mein total score aur percentage show karein.</li>
+                </ul>
+
+                <a href="task48.html" class="start-link">
+                    Start Project →
+                </a>
+
+            </div>
+
+            <!-- Task 49 -->
+            <div class="task-card">
+
+                <span class="task-number">TASK 49</span>
+
+                <h3>
+                    <a href="task49.html">To-Do List Application</a>
+                </h3>
+
+                <ul>
+                    <li>User apna task add kar sake.</li>
+                    <li>Har task ke saath Delete button ho.</li>
+                    <li>Complete task par line-through apply ho.</li>
+                    <li>Empty input add na hone dein.</li>
+                </ul>
+
+                <a href="task49.html" class="start-link">
+                    Start Project →
+                </a>
+
+            </div>
+
+            <!-- Task 50 -->
+            <div class="task-card final-task">
+
+                <span class="final-badge">FINAL CHALLENGE</span>
+
+                <h3>
+                    <a href="task50.html">Student Management System</a>
+                </h3>
+
+                <ul>
+                    <li>Ek complete mini application banayein.</li>
+                    <li>Student ka name aur marks input lein.</li>
+                    <li>Add Student button ho.</li>
+                    <li>Students ki list HTML mein display ho.</li>
+                    <li>Har student ka grade calculate ho.</li>
+                    <li>Total students count show ho.</li>
+                    <li>Highest aur lowest marks display hon.</li>
+                    <li>Search Student functionality ho.</li>
+                    <li>Delete Student functionality ho.</li>
+                    <li>Pass aur fail students count hon.</li>
+                    <li>Empty fields par validation show ho.</li>
+                </ul>
+
+                <a href="task50.html" class="start-link">
+                    Start Final Challenge →
+                </a>
+
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            <p>
+                You Have Reached The Final Level!
+            </p>
+
+            <p>
+                <span>Complete All 50 Tasks</span> and become confident
+                in JavaScript fundamentals.
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

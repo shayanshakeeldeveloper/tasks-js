@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 21</title>
+    <title>Task 21 - Welcome Button</title>
 
     <style>
         * {
@@ -20,8 +20,36 @@
             align-items: center;
             flex-direction: column;
             gap: 30px;
+            padding: 20px;
             font-family: 'Segoe UI', sans-serif;
             background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .back-link {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+            opacity: 0.8;
+        }
+
+        .task-badge {
+            padding: 9px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
         }
 
         #title {
@@ -37,6 +65,7 @@
             border-radius: 20px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
             transition: 0.4s ease;
+            overflow-wrap: anywhere;
         }
 
         #title:hover {
@@ -62,16 +91,45 @@
             transform: translateY(-4px);
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
         }
-        
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        @media (max-width: 500px) {
+            .back-link {
+                top: 20px;
+                left: 20px;
+            }
+
+            #title {
+                min-width: unset;
+                width: 100%;
+                font-size: 25px;
+                padding: 30px 20px;
+            }
+
+            button {
+                padding: 14px 35px;
+            }
+        }
     </style>
 </head>
 
 <body>
+
+    <a href="index.html" class="back-link">
+        ← Back to Level 3
+    </a>
+
+    <span class="task-badge">TASK 21 / 50</span>
+
     <h1 id="title"></h1>
+
     <button onclick="changeTitle()">Click Me</button>
 
-
     <script src="task21.js"></script>
+
 </body>
 
 </html>

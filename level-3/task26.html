@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 26 - Show & Hide Password</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 25px;
+            padding: 25px;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .back-link {
+            position: absolute;
+            top: 25px;
+            left: 30px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+            opacity: 0.8;
+        }
+
+        .task-badge {
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 36px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+            text-align: center;
+            margin-top: -15px;
+        }
+
+        .password-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 22px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-group {
+            width: 100%;
+        }
+
+        .input-group label {
+            display: block;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid transparent;
+            outline: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #c5b4ff;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+        }
+
+        .buttons {
+            width: 100%;
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            color: #764ba2;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        button:hover {
+            background: #764ba2;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .instruction {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 500px) {
+            .back-link {
+                top: 15px;
+                left: 15px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .password-card {
+                padding: 30px 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-link">
+        ← Back to Level 3
+    </a>
+
+    <span class="task-badge">TASK 26 / 50</span>
+
+    <h1>Show & Hide Password</h1>
+
+    <p class="subtitle">
+        Control your password visibility with buttons.
+    </p>
+
+    <div class="password-card">
+
+        <div class="input-group">
+
+            <label for="password">Enter Your Password</label>
+
+            <input type="password" id="password" placeholder="Enter your password">
+
+        </div>
+
+        <div class="buttons">
+
+            <button onclick="showPassword()">
+                Show Password
+            </button>
+
+            <button onclick="hidePassword()">
+                Hide Password
+            </button>
+
+        </div>
+
+        <p class="instruction">
+            Click Show to reveal your password or Hide to conceal it.
+        </p>
+
+    </div>
+
+    <script src="task26.js"></script>
+
+</body>
+
+</html>

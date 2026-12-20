@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task 41 - Student Names Array</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            color: #292621;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background-color: #F0DFD1;
+            color: #A64F27;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .requirements {
+            padding-left: 22px;
+            color: #625D56;
+        }
+
+        .requirements li {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .requirements li::marker {
+            color: #B65F32;
+        }
+
+        .example-box {
+            background-color: #F5F1E8;
+            border-left: 4px solid #B65F32;
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 18px;
+        }
+
+        .example-box h3 {
+            color: #A64F27;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .example-box p {
+            color: #625D56;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .output-card {
+            background-color: #292621;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .output-card h2 {
+            color: #FFFCF6;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .output-description {
+            color: #C8C0B5;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        #output {
+            background-color: #38332D;
+            color: #E99A69;
+            border: 1px solid #51483F;
+            border-radius: 8px;
+            padding: 18px;
+            min-height: 120px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 2;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            text-align: center;
+            color: #77716A;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .card,
+            .output-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Level 5
+        </a>
+
+        <header>
+            <span class="task-badge">TASK 41 / 50</span>
+
+            <h1>Student Names Array</h1>
+
+            <p class="subtitle">
+                JavaScript Array aur For Loop ka use karke 5 students
+                ke names store karein aur tamam names ko separate
+                lines mein display karein.
+            </p>
+        </header>
+
+        <section class="card">
+
+            <h2>Task Requirements</h2>
+
+            <ul class="requirements">
+                <li>5 students ke names ka array banayein.</li>
+                <li>For loop use karke tamam names print karein.</li>
+                <li>Har student ko separate line mein display karein.</li>
+            </ul>
+
+            <div class="example-box">
+
+                <h3>Expected Output Example</h3>
+
+                <p>
+                    Ali<br>
+                    Ahmed<br>
+                    Sara<br>
+                    Ayesha<br>
+                    Usman
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="output-card">
+
+            <h2>Student Names Output</h2>
+
+            <p class="output-description">
+                JavaScript run hone ke baad students ke names
+                neeche separate lines mein display honge.
+            </p>
+
+            <pre id="output">Waiting for JavaScript output...</pre>
+
+        </section>
+
+        <footer class="footer">
+            Level 5 - Arrays & Array Logic
+        </footer>
+
+    </div>
+
+    <script src="task41.js"></script>
+
+</body>
+
+</html>

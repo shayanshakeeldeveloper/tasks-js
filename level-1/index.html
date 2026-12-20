@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 1: JavaScript Basics (Tasks 1-10)</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F1E8;
+            color: #292621;
+            padding: 50px 8%;
+        }
+
+        /* Header */
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #252525;
+        }
+
+        span {
+            display: inline-block;
+            background-color: #EBD8C5;
+            color: #A64F27;
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        /* Task Cards */
+
+        a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-left: 5px solid #B65F32;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 12px;
+            max-width: 950px;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            transform: translateX(7px);
+            background-color: #EFE5D5;
+            border-left-color: #292621;
+            box-shadow: 0 7px 18px rgba(55, 43, 30, 0.08);
+        }
+
+        a h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #292621;
+            transition: color 0.3s ease;
+        }
+
+        a:hover h3 {
+            color: #A64F27;
+        }
+
+        /* Task Description */
+
+        ul {
+            max-width: 950px;
+            list-style: none;
+            padding: 5px 25px 20px 35px;
+            margin-bottom: 8px;
+        }
+
+        li {
+            position: relative;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #77716A;
+            padding-left: 12px;
+        }
+
+        li::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 11px;
+            width: 6px;
+            height: 6px;
+            background-color: #B65F32;
+            border-radius: 50%;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 768px) {
+
+            body {
+                padding: 35px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+                line-height: 1.4;
+            }
+
+            a {
+                padding: 18px;
+            }
+
+            a h3 {
+                font-size: 16px;
+            }
+
+            ul {
+                padding-left: 30px;
+            }
+
+            li {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Level 1: JavaScript Basics (Tasks 1-10)</h1>
+
+    <span>Beginner</span>
+
+    <a href="task1.html">
+        <h3>Task 01 - Personal Introduction</h3>
+    </a>
+    <ul>
+        <li>3 variables banayein: name, age, city.</li>
+        <li>In variables mein apni information store karein.</li>
+        <li>Console mein complete introduction print karein.</li>
+    </ul>
+
+    <a href="task2.html">
+        <h3>Task 02 - String Concatenation</h3>
+    </a>
+    <ul>
+        <li>First name aur last name ke separate variables banayein.</li>
+        <li>Dono ko combine karke full name display karein.</li>
+        <li>City aur country ko bhi combine karein.</li>
+    </ul>
+
+    <a href="task3.html">
+        <h3>Task 03 - String Length</h3>
+    </a>
+    <ul>
+        <li>Ek variable mein apna favourite quote store karein.</li>
+        <li>Uski total length find karein.</li>
+        <li>Console mein characters ki total quantity show karein.</li>
+    </ul>
+
+    <a href="task4.html">
+        <h3>Task 04 - Uppercase & Lowercase</h3>
+    </a>
+    <ul>
+        <li>Ek variable mein apna naam store karein.</li>
+        <li>Naam ko uppercase aur lowercase mein display karein.</li>
+    </ul>
+
+    <a href="task5.html">
+        <h3>Task 05 - Replace Text</h3>
+    </a>
+    <ul>
+        <li>Ek sentence store karein.</li>
+        <li>Us sentence mein ek specific word ko replace karein.</li>
+        <li>Original aur updated sentence display karein.</li>
+    </ul>
+
+    <a href="task6.html">
+        <h3>Task 06 - Simple Calculator</h3>
+    </a>
+    <ul>
+        <li>Do numbers variables mein store karein.</li>
+        <li>Addition, subtraction, multiplication aur division perform karein.</li>
+    </ul>
+
+    <a href="task7.html">
+        <h3>Task 07 - User Input</h3>
+    </a>
+    <ul>
+        <li>prompt() se user ka naam aur age lein.</li>
+        <li>Console mein welcome message show karein.</li>
+    </ul>
+
+    <a href="task8.html">
+        <h3>Task 08 - Age Calculator</h3>
+    </a>
+    <ul>
+        <li>User se birth year input lein.</li>
+        <li>Current year se subtract karke approximate age calculate karein.</li>
+    </ul>
+
+    <a href="task9.html">
+        <h3>Task 09 - Even & Odd</h3>
+    </a>
+    <ul>
+        <li>Ek number variable mein store karein.</li>
+        <li>Modulus operator % use karke check karein ke number even hai ya odd.</li>
+    </ul>
+
+    <a href="task10.html">
+        <h3>Task 10 - Marks Percentage</h3>
+    </a>
+    <ul>
+        <li>5 subjects ke marks input lein.</li>
+        <li>Total marks aur percentage calculate karein.</li>
+        <li>Result console mein show karein.</li>
+    </ul>
+
+</body>
+
+</html>

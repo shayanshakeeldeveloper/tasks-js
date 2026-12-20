@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 38 - Star Pattern</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #713719;
+            transform: translateX(-4px);
+        }
+
+        .task-header {
+            margin-bottom: 30px;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #F0D8C8;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .task-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .requirements {
+            list-style: none;
+        }
+
+        .requirements li {
+            color: #625D56;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .requirements li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #B65F32;
+            font-weight: bold;
+        }
+
+        .loop-info {
+            background: #F8EDE4;
+            border-left: 4px solid #B65F32;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        .loop-info strong {
+            color: #A64F27;
+        }
+
+        .output-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .output-card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        #output {
+            background: #292621;
+            color: #E99A69;
+            padding: 25px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 20px;
+            line-height: 1.8;
+            min-height: 180px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .console-card {
+            background: #292621;
+            color: #FFFCF6;
+            padding: 26px;
+            border-radius: 14px;
+        }
+
+        .console-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #E99A69;
+        }
+
+        .console-card p {
+            color: #D5CFC5;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            color: #77716A;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card,
+            .output-card,
+            .console-card {
+                padding: 20px;
+            }
+
+            #output {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Level 4
+        </a>
+
+        <header class="task-header">
+            <span class="task-badge">TASK 38 / 50</span>
+
+            <h1>Star Pattern</h1>
+
+            <p class="subtitle">
+                Practice using Nested For Loops in JavaScript to create
+                a beautiful star pattern.
+            </p>
+        </header>
+
+        <section class="task-card">
+            <h2>Task Requirements</h2>
+
+            <ul class="requirements">
+                <li>JavaScript mein Nested For Loop use karein.</li>
+                <li>Outer loop 5 rows generate kare.</li>
+                <li>Inner loop har row mein stars (*) add kare.</li>
+                <li>First row mein 1 star hona chahiye.</li>
+                <li>Har next row mein ek additional star add hona chahiye.</li>
+                <li>Complete pattern output element mein display karein.</li>
+            </ul>
+
+            <div class="loop-info">
+                <strong>Important:</strong>
+                Nested Loop ka matlab hai ek loop ke andar doosra loop.
+                Outer loop rows control karega aur inner loop stars ki
+                quantity control karega.
+            </div>
+        </section>
+
+        <section class="output-card">
+            <h2>Expected Star Pattern</h2>
+
+            <pre>* 
+**
+***
+****
+*****</pre>
+        </section>
+
+        <section class="output-card">
+            <h2>Your Program Output</h2>
+
+            <pre id="output">Your star pattern will appear here...</pre>
+        </section>
+
+        <section class="console-card">
+            <h2>JavaScript Instructions</h2>
+
+            <p>
+                Apna JavaScript code task38.js file mein likhein.
+                Nested For Loop se pattern generate karein aur
+                document.getElementById("output") ki help se
+                pattern webpage par display karein.
+            </p>
+        </section>
+
+        <footer>
+            JavaScript Practice Project | Level 04
+        </footer>
+
+    </div>
+
+    <script src="task38.js"></script>
+
+</body>
+
+</html>

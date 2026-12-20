@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 34 - Multiplication Table</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #713719;
+            transform: translateX(-4px);
+        }
+
+        .task-header {
+            margin-bottom: 30px;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #F0D8C8;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .task-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .requirements {
+            list-style: none;
+        }
+
+        .requirements li {
+            color: #625D56;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .requirements li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #B65F32;
+            font-weight: bold;
+        }
+
+        .loop-info {
+            background: #F8EDE4;
+            border-left: 4px solid #B65F32;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        .loop-info strong {
+            color: #A64F27;
+        }
+
+        .console-card {
+            background: #292621;
+            color: #FFFCF6;
+            padding: 26px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .console-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #E99A69;
+        }
+
+        .console-card p {
+            color: #D5CFC5;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .console-card code {
+            display: block;
+            background: #39352F;
+            color: #E99A69;
+            padding: 14px;
+            border-radius: 7px;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .output-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .output-card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .output-card pre {
+            background: #292621;
+            color: #E99A69;
+            padding: 18px;
+            border-radius: 8px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        footer {
+            text-align: center;
+            color: #77716A;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card,
+            .console-card,
+            .output-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Level 4
+        </a>
+
+        <header class="task-header">
+            <span class="task-badge">TASK 34 / 50</span>
+
+            <h1>Multiplication Table</h1>
+
+            <p class="subtitle">
+                Create a JavaScript program that takes a number from the
+                user and prints its multiplication table from 1 to 10.
+            </p>
+        </header>
+
+        <section class="task-card">
+            <h2>Task Requirements</h2>
+
+            <ul class="requirements">
+                <li>User se ek number input lene ke liye prompt() use karein.</li>
+                <li>Input number ka multiplication table generate karein.</li>
+                <li>Table generate karne ke liye For Loop use karein.</li>
+                <li>Loop 1 se start ho aur 10 tak chale.</li>
+                <li>Har multiplication ka result console mein print karein.</li>
+                <li>Invalid input handle karein.</li>
+            </ul>
+
+            <div class="loop-info">
+                <strong>Important:</strong>
+                User jo number enter karega, uska table 1 se 10 tak
+                generate hona chahiye. Is task mein For Loop ka use
+                lazmi hai.
+            </div>
+        </section>
+
+        <section class="console-card">
+            <h2>Console Output</h2>
+
+            <p>
+                Program run karne par browser prompt mein number enter karein.
+                Uske baad multiplication table browser console mein display hoga.
+            </p>
+
+            <code>
+                Right Click → Inspect → Console
+            </code>
+        </section>
+
+        <section class="output-card">
+            <h2>Expected Output Example</h2>
+
+            <p style="color: #77716A; margin-bottom: 15px;">
+                Agar user number 5 enter kare:
+            </p>
+
+            <pre>5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50</pre>
+        </section>
+
+        <footer>
+            JavaScript Practice Project | Level 04
+        </footer>
+
+    </div>
+
+    <script src="task34.js"></script>
+
+</body>
+
+</html>

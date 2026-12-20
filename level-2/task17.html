@@ -1,13 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 17</title>
+    <title>Task 17 - Discount Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #B65F32;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #292621;
+            transform: translateX(-4px);
+        }
+
+        .task-badge {
+            display: inline-block;
+            background-color: #F0DDCF;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .task-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .task-card ul {
+            padding-left: 22px;
+        }
+
+        .task-card li {
+            color: #625D56;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .discount-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .discount-table th,
+        .discount-table td {
+            border: 1px solid #E5DED1;
+            padding: 13px 15px;
+            text-align: left;
+        }
+
+        .discount-table th {
+            background-color: #F0DDCF;
+            color: #A64F27;
+            font-size: 14px;
+        }
+
+        .discount-table td {
+            color: #625D56;
+            font-size: 14px;
+        }
+
+        .discount-table tr:hover td {
+            background-color: #FAF3E9;
+        }
+
+        .example-card {
+            background-color: #F0DDCF;
+            border: 1px solid #E5CBB8;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .example-card h2 {
+            color: #A64F27;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .example-card p {
+            color: #625D56;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .console-card {
+            background-color: #292621;
+            color: #FFFCF6;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .console-card h2 {
+            color: #E99A69;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .console-card p {
+            color: #D4CEC4;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card {
+                padding: 20px;
+            }
+
+            .discount-table th,
+            .discount-table td {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">← Back to Level 2</a>
+
+        <span class="task-badge">TASK 17 / 50</span>
+
+        <h1>Discount Calculator</h1>
+
+        <p class="subtitle">
+            Learn how to calculate shopping discounts and final payable
+            amounts using JavaScript if/else conditions and arithmetic operators.
+        </p>
+
+        <div class="task-card">
+
+            <h2>Task Requirements</h2>
+
+            <ul>
+                <li>prompt() ke through user se shopping amount input lein.</li>
+                <li>Input ko number mein convert karein.</li>
+                <li>if aur else if conditions use karke discount percentage check karein.</li>
+                <li>5000 ya us se zyada shopping par 20% discount dein.</li>
+                <li>3000 ya us se zyada lekin 5000 se kam shopping par 10% discount dein.</li>
+                <li>3000 se kam shopping par koi discount na dein.</li>
+                <li>Discount amount calculate karein.</li>
+                <li>Final payable amount calculate karein.</li>
+                <li>Shopping amount, discount aur final payable amount console mein display karein.</li>
+            </ul>
+
+        </div>
+
+        <div class="task-card">
+
+            <h2>Discount Criteria</h2>
+
+            <table class="discount-table">
+
+                <thead>
+                    <tr>
+                        <th>Shopping Amount</th>
+                        <th>Discount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Rs. 5000 ya zyada</td>
+                        <td>20%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Rs. 3000 se 4999</td>
+                        <td>10%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Rs. 3000 se kam</td>
+                        <td>No Discount</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="example-card">
+
+            <h2>Example</h2>
+
+            <p>
+                Shopping Amount: Rs. 6000
+                <br>
+                Discount: 20%
+                <br>
+                Discount Amount: Rs. 1200
+                <br>
+                Final Payable Amount: Rs. 4800
+                <br><br>
+                <strong>Formula:</strong>
+                <br>
+                Discount Amount = Shopping Amount × Discount Percentage / 100
+                <br>
+                Final Amount = Shopping Amount - Discount Amount
+            </p>
+
+        </div>
+
+        <div class="console-card">
+
+            <h2>Output Instructions</h2>
+
+            <p>
+                JavaScript code run karne par browser mein shopping amount
+                enter karne ka prompt show hoga. Amount enter karne ke baad
+                Developer Console open karein. Wahan original shopping
+                amount, discount percentage, discount amount aur final
+                payable amount display hoga. Console open karne ke liye
+                F12 press karein aur Console tab select karein.
+            </p>
+
+        </div>
+
+    </div>
+
     <script src="task17.js"></script>
+
 </body>
+
 </html>

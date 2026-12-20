@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Level 5 - Arrays & Array Logic</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #292621;
+            transform: translateX(-4px);
+        }
+
+        .header {
+            margin-bottom: 35px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background-color: #F0DFD1;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .description {
+            color: #77716A;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin-bottom: 22px;
+        }
+
+        .level-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .info-item {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: #625D56;
+            font-size: 13px;
+        }
+
+        .info-item strong {
+            color: #A64F27;
+        }
+
+        .section-heading {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .task-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 12px;
+            padding: 24px;
+            transition: 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            border-color: #B65F32;
+            box-shadow: 0 8px 22px rgba(70, 50, 30, 0.08);
+        }
+
+        .task-number {
+            display: inline-block;
+            color: #A64F27;
+            background-color: #F5E7DC;
+            padding: 6px 11px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .task-card h3 {
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+        .task-card h3 a {
+            color: #292621;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .task-card h3 a:hover {
+            color: #B65F32;
+        }
+
+        .task-card ul {
+            padding-left: 20px;
+            color: #77716A;
+        }
+
+        .task-card li {
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 7px;
+        }
+
+        .task-card li::marker {
+            color: #B65F32;
+        }
+
+        .task-card code {
+            background-color: #F0EAE0;
+            color: #A64F27;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .start-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #A64F27;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .start-link:hover {
+            color: #292621;
+            transform: translateX(4px);
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #292621;
+            color: #E5DED1;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .footer span {
+            color: #E99A69;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .task-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .task-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="../index.html" class="back-link">
+            ← Back to All Levels
+        </a>
+
+        <header class="header">
+
+            <span class="level-badge">LEVEL 05 / 06</span>
+
+            <h1>Arrays & Array Logic</h1>
+
+            <p class="description">
+                Is level mein JavaScript Arrays ki practice karein.
+                Aap arrays create karna, loops ke through values access
+                karna, sum calculate karna, largest aur smallest values
+                find karna aur duplicate values remove karna seekhenge.
+            </p>
+
+            <div class="level-info">
+                <div class="info-item">
+                    Difficulty: <strong>Advanced</strong>
+                </div>
+
+                <div class="info-item">
+                    Total Tasks: <strong>05</strong>
+                </div>
+
+                <div class="info-item">
+                    Tasks: <strong>41 - 45</strong>
+                </div>
+            </div>
+
+        </header>
+
+        <h2 class="section-heading">Level 5 Tasks</h2>
+
+        <div class="task-grid">
+
+            <!-- Task 41 -->
+            <div class="task-card">
+
+                <span class="task-number">TASK 41</span>
+
+                <h3>
+                    <a href="task41.html">Student Names Array</a>
+                </h3>
+
+                <ul>
+                    <li>5 students ke names ka array banayein.</li>
+                    <li>For loop use karke tamam names print karein.</li>
+                    <li>Har student ko separate line mein display karein.</li>
+                </ul>
+
+                <a href="task41.html" class="start-link">
+                    Start Task →
+                </a>
+
+            </div>
+
+            <!-- Task 42 -->
+            <div class="task-card">
+
+                <span class="task-number">TASK 42</span>
+
+                <h3>
+                    <a href="task42.html">Array Sum</a>
+                </h3>
+
+                <ul>
+                    <li>10 numbers ka array banayein.</li>
+                    <li>For loop use karke tamam numbers ka sum calculate karein.</li>
+                </ul>
+
+                <a href="task42.html" class="start-link">
+                    Start Task →
+                </a>
+
+            </div>
+
+            <!-- Task 43 -->
+            <div class="task-card">
+
+                <span class="task-number">TASK 43</span>
+
+                <h3>
+                    <a href="task43.html">Find Largest & Smallest</a>
+                </h3>
+
+                <ul>
+                    <li>10 numbers ka array banayein.</li>
+                    <li>For loop use karke largest aur smallest number find karein.</li>
+                    <li><code>Math.max()</code> aur <code>Math.min()</code> use nahi karne.</li>
+                </ul>
+
+                <a href="task43.html" class="start-link">
+                    Start Task →
+                </a>
+
+            </div>
+
+            <!-- Task 44 -->
+            <div class="task-card">
+
+                <span class="task-number">TASK 44</span>
+
+                <h3>
+                    <a href="task44.html">Search in Array</a>
+                </h3>
+
+                <ul>
+                    <li>Students ke names ka array banayein.</li>
+                    <li>User se name input lein.</li>
+                    <li>Loop use karke check karein ke name array mein available hai ya nahi.</li>
+                </ul>
+
+                <a href="task44.html" class="start-link">
+                    Start Task →
+                </a>
+
+            </div>
+
+            <!-- Task 45 -->
+            <div class="task-card">
+
+                <span class="task-number">TASK 45</span>
+
+                <h3>
+                    <a href="task45.html">Remove Duplicate Values</a>
+                </h3>
+
+                <ul>
+                    <li>Ye array use karein:</li>
+                    <li>
+                        <code>let numbers = [10, 20, 10, 30, 20, 40, 50, 30];</code>
+                    </li>
+                    <li>For loop use karke duplicate values remove karein.</li>
+                    <li>Final unique array display karein.</li>
+                </ul>
+
+                <a href="task45.html" class="start-link">
+                    Start Task →
+                </a>
+
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            <p>
+                Keep Practicing, Keep Improving!
+                <span>Level 5 of 6</span>
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

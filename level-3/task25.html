@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 25</title>
+    <title>Task 25 - Font Size Controller</title>
 
     <style>
         * {
@@ -23,6 +23,48 @@
             padding: 30px;
             font-family: 'Segoe UI', sans-serif;
             background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .back-link {
+            position: absolute;
+            top: 25px;
+            left: 30px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+            opacity: 0.8;
+        }
+
+        .task-badge {
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 36px;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+            text-align: center;
+            margin-top: -15px;
         }
 
         #text {
@@ -44,6 +86,13 @@
             justify-content: center;
             flex-wrap: wrap;
             gap: 15px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
         }
 
         button {
@@ -66,24 +115,80 @@
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
         }
 
+        button:active {
+            transform: scale(0.96);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 70px 15px 25px;
+            }
+
+            .back-link {
+                top: 15px;
+                left: 15px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            #text {
+                padding: 22px;
+                font-size: 16px;
+                text-align: left;
+            }
+
+            .buttons {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
 <body>
 
+    <a href="index.html" class="back-link">
+        ← Back to Level 3
+    </a>
 
-    <p id="text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur in tempore possimus omnis quos
+    <span class="task-badge">TASK 25 / 50</span>
+
+    <h1>Font Size Controller</h1>
+
+    <p class="subtitle">
+        Increase or decrease the paragraph font size using buttons.
+    </p>
+
+    <p id="text">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur in tempore possimus omnis quos
         corrupti accusamus libero sint. Ut vitae rerum alias soluta non doloremque nisi mollitia praesentium aut
         asperiores laudantium hic illo cumque, harum minus perspiciatis laboriosam excepturi ipsa! Cumque esse eius,
         accusamus unde odit eaque nihil repellendus vero quas commodi, sequi eveniet doloremque consequuntur iure
         officia, in laboriosam nobis quisquam ratione quia blanditiis qui voluptas ullam ea. Deserunt tempora quo vitae
         repellendus ea nulla nostrum veritatis voluptate harum ad dolorem sed odit eaque magni tenetur earum,
-        recusandae, officiis ipsum alias eos delectus rem natus officia? Aspernatur, sunt quisquam.</p>
+        recusandae, officiis ipsum alias eos delectus rem natus officia? Aspernatur, sunt quisquam.
+    </p>
 
-    <button onclick="increaseFontSize()">Font Size Increase</button>
-    <button onclick="decreaseFontSize()">Font Size Decrease</button>
+    <div class="buttons">
+
+        <button onclick="increaseFontSize()">
+            + Font Size Increase
+        </button>
+
+        <button onclick="decreaseFontSize()">
+            − Font Size Decrease
+        </button>
+
+    </div>
 
     <script src="task25.js"></script>
+
 </body>
 
 </html>

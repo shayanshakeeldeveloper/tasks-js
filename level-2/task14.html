@@ -1,13 +1,314 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 14</title>
+    <title>Task 14 - Grade Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #B65F32;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #292621;
+            transform: translateX(-4px);
+        }
+
+        .task-badge {
+            display: inline-block;
+            background-color: #F0DDCF;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .task-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .task-card ul {
+            padding-left: 22px;
+        }
+
+        .task-card li {
+            color: #625D56;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .grading-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .grading-card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .grade-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+        }
+
+        .grade-table th,
+        .grade-table td {
+            border: 1px solid #E5DED1;
+            padding: 13px 15px;
+            text-align: left;
+        }
+
+        .grade-table th {
+            background-color: #F0DDCF;
+            color: #A64F27;
+            font-size: 14px;
+        }
+
+        .grade-table td {
+            color: #625D56;
+            font-size: 14px;
+        }
+
+        .grade-table tr:hover td {
+            background-color: #FAF3E9;
+        }
+
+        .invalid-note {
+            background-color: #F0DDCF;
+            border: 1px solid #E5CBB8;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .invalid-note h3 {
+            color: #A64F27;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .invalid-note p {
+            color: #625D56;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .console-card {
+            background-color: #292621;
+            color: #FFFCF6;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .console-card h2 {
+            color: #E99A69;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .console-card p {
+            color: #D4CEC4;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card,
+            .grading-card {
+                padding: 20px;
+            }
+
+            .grade-table th,
+            .grade-table td {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">← Back to Level 2</a>
+
+        <span class="task-badge">TASK 14 / 50</span>
+
+        <h1>Grade Calculator</h1>
+
+        <p class="subtitle">
+            Learn how to calculate a student's grade based on percentage
+            using JavaScript if, else if and else conditional statements.
+        </p>
+
+        <div class="task-card">
+
+            <h2>Task Requirements</h2>
+
+            <ul>
+                <li>prompt() ke through user se percentage input lein.</li>
+                <li>Input ko number mein convert karein.</li>
+                <li>if, else if aur else conditions use karein.</li>
+                <li>Percentage ke according student ka grade assign karein.</li>
+                <li>Negative percentage ya 100 se zyada percentage par Invalid Input show karein.</li>
+                <li>Student ki percentage aur grade console mein display karein.</li>
+            </ul>
+
+        </div>
+
+        <div class="grading-card">
+
+            <h2>Grading Criteria</h2>
+
+            <table class="grade-table">
+
+                <thead>
+                    <tr>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>90 - 100</td>
+                        <td>A+</td>
+                        <td>Excellent</td>
+                    </tr>
+
+                    <tr>
+                        <td>80 - 89</td>
+                        <td>A</td>
+                        <td>Very Good</td>
+                    </tr>
+
+                    <tr>
+                        <td>70 - 79</td>
+                        <td>B</td>
+                        <td>Good</td>
+                    </tr>
+
+                    <tr>
+                        <td>60 - 69</td>
+                        <td>C</td>
+                        <td>Average</td>
+                    </tr>
+
+                    <tr>
+                        <td>50 - 59</td>
+                        <td>D</td>
+                        <td>Pass</td>
+                    </tr>
+
+                    <tr>
+                        <td>Below 50</td>
+                        <td>Fail</td>
+                        <td>Failed</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="invalid-note">
+
+            <h3>Important Note</h3>
+
+            <p>
+                Agar user negative percentage ya 100 se zyada percentage
+                enter kare to result "Invalid Input" hona chahiye.
+                Percentage 0 se 100 ke darmiyan honi chahiye.
+            </p>
+
+        </div>
+
+        <div class="console-card">
+
+            <h2>Output Instructions</h2>
+
+            <p>
+                JavaScript code run karne par browser mein percentage enter
+                karne ka prompt show hoga. Percentage enter karne ke baad
+                Developer Console open karein. Wahan student ki percentage
+                aur uska corresponding grade display hoga.
+                Console open karne ke liye F12 press karein aur Console tab
+                select karein.
+            </p>
+
+        </div>
+
+    </div>
+
     <script src="task14.js"></script>
+
 </body>
+
 </html>

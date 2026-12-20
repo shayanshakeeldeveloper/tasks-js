@@ -1,13 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 20</title>
+    <title>Task 20 - Electricity Bill Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #F0DFD2;
+            color: #A64F27;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .task-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .task-card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .requirements {
+            padding-left: 22px;
+            line-height: 2;
+            color: #625D56;
+        }
+
+        .example-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .example-card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #E5DED1;
+        }
+
+        th {
+            color: #A64F27;
+            background: #F8F2E9;
+        }
+
+        td {
+            color: #625D56;
+        }
+
+        .calculation-box {
+            background: #F8F2E9;
+            border-left: 4px solid #B65F32;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.8;
+            color: #625D56;
+        }
+
+        .calculation-box strong {
+            color: #A64F27;
+        }
+
+        .console-card {
+            background: #292621;
+            color: #FFFCF6;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .console-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #E99A69;
+        }
+
+        .console-card p {
+            color: #D0C9BE;
+            line-height: 1.7;
+        }
+
+        .console-card strong {
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card,
+            .example-card,
+            .console-card {
+                padding: 20px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
+
+    <main class="task-container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Level 2
+        </a>
+
+        <div>
+            <span class="task-badge">TASK 20 / 50</span>
+            <h1>Electricity Bill Calculator</h1>
+            <p class="subtitle">
+                Create an electricity bill calculator that calculates
+                the total bill according to the number of units consumed.
+            </p>
+        </div>
+
+        <section class="task-card">
+            <h2>Task Requirements</h2>
+
+            <ul class="requirements">
+                <li>User se electricity units input lein.</li>
+                <li>First 100 units ka rate Rs. 10 per unit hoga.</li>
+                <li>Next 100 units (101–200) ka rate Rs. 15 per unit hoga.</li>
+                <li>200 se zyada units ka rate Rs. 20 per unit hoga.</li>
+                <li>Slab system use karke total electricity bill calculate karein.</li>
+                <li>Final bill amount console mein print karein.</li>
+                <li>Negative units ya invalid input ko handle karein.</li>
+            </ul>
+        </section>
+
+        <section class="example-card">
+            <h2>Electricity Unit Rates</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Units</th>
+                        <th>Rate Per Unit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>First 100 Units</td>
+                        <td>Rs. 10</td>
+                    </tr>
+                    <tr>
+                        <td>Next 100 Units (101–200)</td>
+                        <td>Rs. 15</td>
+                    </tr>
+                    <tr>
+                        <td>Above 200 Units</td>
+                        <td>Rs. 20</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="calculation-box">
+                <strong>Calculation Example: 250 Units</strong>
+                <p>First 100 Units: 100 × 10 = Rs. 1000</p>
+                <p>Next 100 Units: 100 × 15 = Rs. 1500</p>
+                <p>Remaining 50 Units: 50 × 20 = Rs. 1000</p>
+                <p><strong>Total Electricity Bill = Rs. 3500</strong></p>
+            </div>
+        </section>
+
+        <section class="console-card">
+            <h2>JavaScript Console</h2>
+            <p>
+                Apna JavaScript code <strong>task20.js</strong> file mein likhein.
+                Program run karne ke liye browser ka Developer Console open karein.
+            </p>
+        </section>
+
+    </main>
 
     <script src="task20.js"></script>
+
 </body>
+
 </html>

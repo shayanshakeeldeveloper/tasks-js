@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 31 - Counting 1 to 100</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #A64F27;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #713719;
+            transform: translateX(-4px);
+        }
+
+        .task-header {
+            margin-bottom: 30px;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #F0D8C8;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .task-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .requirements {
+            list-style: none;
+        }
+
+        .requirements li {
+            color: #625D56;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .requirements li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #B65F32;
+            font-weight: bold;
+        }
+
+        .loop-info {
+            background: #F8EDE4;
+            border-left: 4px solid #B65F32;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        .loop-info strong {
+            color: #A64F27;
+        }
+
+        .console-card {
+            background: #292621;
+            color: #FFFCF6;
+            padding: 26px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .console-card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #E99A69;
+        }
+
+        .console-card p {
+            color: #D5CFC5;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .console-card code {
+            display: block;
+            background: #39352F;
+            color: #E99A69;
+            padding: 14px;
+            border-radius: 7px;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .output-card {
+            background: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .output-card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .output-card pre {
+            background: #292621;
+            color: #E99A69;
+            padding: 18px;
+            border-radius: 8px;
+            line-height: 1.7;
+            overflow-x: auto;
+        }
+
+        footer {
+            text-align: center;
+            color: #77716A;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card,
+            .console-card,
+            .output-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Level 4
+        </a>
+
+        <header class="task-header">
+            <span class="task-badge">TASK 31 / 50</span>
+
+            <h1>Counting 1 to 100</h1>
+
+            <p class="subtitle">
+                Practice using the JavaScript For Loop to print numbers
+                from 1 to 100.
+            </p>
+        </header>
+
+        <section class="task-card">
+            <h2>Task Requirements</h2>
+
+            <ul class="requirements">
+                <li>JavaScript mein For Loop use karein.</li>
+                <li>Loop ko number 1 se start karein.</li>
+                <li>Loop ko 100 tak chalayein.</li>
+                <li>Har iteration mein current number print karein.</li>
+                <li>Saare numbers browser console mein display hone chahiye.</li>
+            </ul>
+
+            <div class="loop-info">
+                <strong>Important:</strong>
+                Is task mein For Loop ka use lazmi hai.
+                Aapka loop 1 se start hoga aur har iteration mein
+                number 1 se increase hoga.
+            </div>
+        </section>
+
+        <section class="console-card">
+            <h2>Console Output</h2>
+
+            <p>
+                JavaScript code run karne ke baad browser console mein
+                1 se 100 tak numbers display hone chahiye.
+            </p>
+
+            <code>
+                Right Click → Inspect → Console
+            </code>
+        </section>
+
+        <section class="output-card">
+            <h2>Expected Output</h2>
+
+            <pre>1
+2
+3
+4
+5
+...
+96
+97
+98
+99
+100</pre>
+        </section>
+
+        <footer>
+            JavaScript Practice Project | Level 04
+        </footer>
+
+    </div>
+
+    <script src="task31.js"></script>
+
+</body>
+
+</html>

@@ -1,13 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task 15</title>
+    <title>Task 15 - Largest Number</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #F5F1E8;
+            color: #292621;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .task-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #B65F32;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #292621;
+            transform: translateX(-4px);
+        }
+
+        .task-badge {
+            display: inline-block;
+            background-color: #F0DDCF;
+            color: #A64F27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #77716A;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .task-card {
+            background-color: #FFFCF6;
+            border: 1px solid #E5DED1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(41, 38, 33, 0.04);
+        }
+
+        .task-card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .task-card ul {
+            padding-left: 22px;
+        }
+
+        .task-card li {
+            color: #625D56;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .example-card {
+            background-color: #F0DDCF;
+            border: 1px solid #E5CBB8;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .example-card h2 {
+            color: #A64F27;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .example-card p {
+            color: #625D56;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .console-card {
+            background-color: #292621;
+            color: #FFFCF6;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .console-card h2 {
+            color: #E99A69;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .console-card p {
+            color: #D4CEC4;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-card {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
+
+    <div class="task-container">
+
+        <a href="index.html" class="back-link">← Back to Level 2</a>
+
+        <span class="task-badge">TASK 15 / 50</span>
+
+        <h1>Largest Number</h1>
+
+        <p class="subtitle">
+            Learn how to compare three different numbers and find the
+            largest number using JavaScript if/else conditions.
+        </p>
+
+        <div class="task-card">
+
+            <h2>Task Requirements</h2>
+
+            <ul>
+                <li>prompt() ke through user se pehla number input lein.</li>
+                <li>Doosra number input lein.</li>
+                <li>Teesra number input lein.</li>
+                <li>Teeno inputs ko numbers mein convert karein.</li>
+                <li>if, else if aur else conditions use karein.</li>
+                <li>Teeno numbers compare karke largest number find karein.</li>
+                <li>Agar do ya teeno numbers equal hon to us situation ko bhi correctly handle karein.</li>
+                <li>Teeno numbers aur largest number console mein display karein.</li>
+            </ul>
+
+        </div>
+
+        <div class="example-card">
+
+            <h2>Example</h2>
+
+            <p>
+                First Number: 25
+                <br>
+                Second Number: 70
+                <br>
+                Third Number: 45
+                <br><br>
+                <strong>Expected Output:</strong> Largest Number = 70
+            </p>
+
+        </div>
+
+        <div class="console-card">
+
+            <h2>Output Instructions</h2>
+
+            <p>
+                JavaScript code run karne par browser mein teen numbers
+                enter karne ke prompts show honge. Teeno numbers enter
+                karne ke baad Developer Console open karein. Wahan
+                entered numbers aur un mein se largest number display hoga.
+                Console open karne ke liye F12 press karein aur Console tab
+                select karein.
+            </p>
+
+        </div>
+
+    </div>
 
     <script src="task15.js"></script>
+
 </body>
+
 </html>
